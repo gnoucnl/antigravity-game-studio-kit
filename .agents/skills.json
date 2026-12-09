@@ -1,0 +1,12 @@
+{
+  "entries": [
+    { "path": ".agents/skill-packs/disciplines" },
+    { "path": ".agents/skill-packs/workflows" },
+    { "path": ".agents/skill-packs/genres" },
+    { "path": ".agents/skill-packs/unity" },
+    { "path": ".agents/skill-packs/godot" },
+    { "path": ".agents/skill-packs/unreal" },
+    { "path": ".agents/skill-packs/web" },
+    { "path": ".agents/skill-packs/blender" }
+  ]
+}
