@@ -40,7 +40,15 @@ Chỉ cần copy trực tiếp **2 mục** là `AGENTS.md` và thư mục `.agen
 
 ---
 
-## Prompt mẫu để dùng ngay trong dự án game
+## Bảng Prompt Song Ngữ Sẵn Dùng (Copy-Paste Ngay)
+
+Kit đi kèm sẵn 2 tài liệu mẫu Prompt đầy đủ **Tiếng Việt & English** (22 tình huống từ làm game mới, thêm tính năng, sửa lỗi, tìm/duyệt 3D Art, bàn giao file 3D ngoài, VFX/âm thanh, tối ưu FPS đến QA/xuất bản và điều phối nhiều agent):
+- **[prompt-board.html](./prompt-board.html)** — Nhấp đúp mở thẳng bằng Chrome/Edge (offline): lọc theo tác vụ, chọn **VI / EN / Song ngữ**, điền nhanh ngữ cảnh dự án để tự điền vào prompt và bấm **Copy 1-click**.
+- **[PROMPT_PLAYBOOK.md](./PROMPT_PLAYBOOK.md)** — Cẩm nang Markdown đầy đủ để đọc trực tiếp trên GitHub / Antigravity / VS Code.
+
+> Khi cài vào dự án game qua `install-to-game.bat` / `install-to-game.ps1`, cả 2 file này cũng được chép gọn vào `.agents/prompts/` bên trong dự án game của bạn.
+
+## Prompt mẫu nhanh để bắt đầu ngay
 
 | Mục tiêu | Gõ trong Antigravity |
 | :--- | :--- |
@@ -58,6 +66,8 @@ Chỉ cần copy trực tiếp **2 mục** là `AGENTS.md` và thư mục `.agen
 ```text
 game-studio-kit/
 ├── AGENTS.md                       # File điều phối trung tâm của Studio (< 5 KB)
+├── PROMPT_PLAYBOOK.md              # Cẩm nang 22+ mẫu Prompt song ngữ (VI & EN)
+├── prompt-board.html               # Biểu mẫu Prompt tương tác offline (Copy 1-click)
 ├── README.md                       # Hướng dẫn này
 ├── THIRD_PARTY_LICENSES.md         # Ghi nhận bản quyền MIT / Apache-2.0
 ├── install-to-game.ps1             # Bộ cài 1-click (tự nhận diện engine)

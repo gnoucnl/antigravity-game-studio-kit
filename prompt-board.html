@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("agsk-color-scheme") ?? "light dark";
+    } catch (_) {}
+  </script>
+  <title>Antigravity Game Studio — Bilingual Prompt Board (VI / EN)</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #f6f7fb;
+      --bg-dark: #0f1117;
+      --surface-light: #ffffff;
+      --surface-dark: #181c26;
+      --surface-alt-light: #eef1f8;
+      --surface-alt-dark: #212636;
+      --border-light: #d5dce8;
+      --border-dark: #2f374d;
+      --text-light: #161b26;
+      --text-dark: #edf1f8;
+      --muted-light: #4e5a72;
+      --muted-dark: #9da9c2;
+      --accent-light: #1a56db;
+      --accent-dark: #60a5fa;
+      --accent-fg-light: #ffffff;
+      --accent-fg-dark: #081326;
+      --ok-light: #127a46;
+      --ok-dark: #4ade80;
+      --code-bg-light: #f1f4fa;
+      --code-bg-dark: #11141d;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-alt: var(--surface-alt-light);
+      --border: var(--border-light);
+      --text: var(--text-light);
+      --muted: var(--muted-light);
+      --accent: var(--accent-light);
+      --accent-fg: var(--accent-fg-light);
+      --ok: var(--ok-light);
+      --code-bg: var(--code-bg-light);
+
+      @media (prefers-color-scheme: dark) {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-alt: var(--surface-alt-dark);
+        --border: var(--border-dark);
+        --text: var(--text-dark);
+        --muted: var(--muted-dark);
+        --accent: var(--accent-dark);
+        --accent-fg: var(--accent-fg-dark);
+        --ok: var(--ok-dark);
+        --code-bg: var(--code-bg-dark);
+      }
+
+      @supports (color: light-dark(white, black)) {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-alt: light-dark(var(--surface-alt-light), var(--surface-alt-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --muted: light-dark(var(--muted-light), var(--muted-dark));
+        --accent: light-dark(var(--accent-light), var(--accent-dark));
+        --accent-fg: light-dark(var(--accent-fg-light), var(--accent-fg-dark));
+        --ok: light-dark(var(--ok-light), var(--ok-dark));
+        --code-bg: light-dark(var(--code-bg-light), var(--code-bg-dark));
+      }
+
+      accent-color: var(--accent);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 2px 10px rgb(0 0 0 / 0.08);
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+      color-scheme: dark;
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="light"]) {
+      color-scheme: light;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      background-color: var(--bg);
+      color: var(--text);
+    }
+
+    .container {
+      max-width: 1220px;
+      margin-inline: auto;
+      padding: 1.25rem;
+    }
+
+    header.topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-block-end: 1rem;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      line-height: 1.25;
+    }
+
+    .brand p {
+      margin: 0.25rem 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .topbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    fieldset.seg {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      margin: 0;
+      padding: 0.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background-color: var(--surface-alt);
+    }
+
+    fieldset.seg legend {
+      position: absolute;
+      clip-path: inset(50%);
+      overflow: hidden;
+      width: 1px;
+      height: 1px;
+      white-space: nowrap;
+    }
+
+    .seg-opt {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .seg-opt input {
+      position: absolute;
+      clip-path: inset(50%);
+      overflow: hidden;
+      width: 1px;
+      height: 1px;
+    }
+
+    .seg-opt label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--muted);
+      user-select: none;
+    }
+
+    .seg-opt input:checked + label {
+      background-color: var(--accent);
+      color: var(--accent-fg);
+    }
+
+    .seg-opt input:focus-visible + label,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    button {
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      min-height: 40px;
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--surface-alt);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    button.primary {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-fg);
+    }
+
+    button.copied {
+      background-color: var(--ok);
+      border-color: var(--ok);
+      color: #ffffff;
+    }
+
+    .panel {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      margin-block-end: 1rem;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-block-end: 0.75rem;
+    }
+
+    .panel-head h2 {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .panel-head small {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .context-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .field label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .field input,
+    .field select {
+      font: inherit;
+      font-size: max(1rem, 0.92em);
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background-color: var(--surface-alt);
+      color: var(--text);
+      width: 100%;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-block-end: 1rem;
+    }
+
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .search-wrap {
+      flex: 1 1 280px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .search-wrap label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .search-wrap input {
+      font: inherit;
+      font-size: max(1rem, 0.95em);
+      min-height: 46px;
+      padding: 0.55rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background-color: var(--surface);
+      color: var(--text);
+      width: 100%;
+    }
+
+    .cat-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .cat-btn {
+      min-height: 38px;
+      padding: 0.35rem 0.8rem;
+      font-size: 0.85rem;
+      border-radius: 999px;
+      background-color: var(--surface);
+      color: var(--muted);
+    }
+
+    .cat-btn[aria-pressed="true"] {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-fg);
+    }
+
+    .meta-count {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-block-end: 0.75rem;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 540px), 1fr));
+      gap: 1rem;
+    }
+
+    article.card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.15rem;
+      box-shadow: var(--shadow);
+    }
+
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background-color: var(--surface-alt);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .badge.skill {
+      color: var(--accent);
+      border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 1.05rem;
+      line-height: 1.3;
+    }
+
+    .card .when {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .prompt-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .prompt-block-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .lang-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    pre.prompt-text {
+      margin: 0;
+      padding: 0.8rem 0.9rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--code-bg);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .copy-btn {
+      min-height: 36px;
+      padding: 0.25rem 0.75rem;
+      font-size: 0.82rem;
+    }
+
+    .status-toast {
+      position: fixed;
+      inset-block-end: 1.25rem;
+      inset-inline-end: 1.25rem;
+      background-color: var(--ok);
+      color: #ffffff;
+      padding: 0.65rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgb(0 0 0 / 0.25);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .status-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: var(--muted);
+      background-color: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    footer {
+      margin-block-start: 2rem;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <h1>Antigravity Game Studio — Prompt Board</h1>
+        <p>Biểu mẫu Prompt Song ngữ (Tiếng Việt &amp; English) — điền nhanh ngữ cảnh, lọc theo tác vụ và Copy 1-click</p>
+      </div>
+
+      <div class="topbar-controls">
+        <fieldset class="seg">
+          <legend>Ngôn ngữ hiển thị / Display Language</legend>
+          <span class="seg-opt">
+            <input type="radio" name="langMode" id="lang-both" value="both" checked>
+            <label for="lang-both">VI + EN</label>
+          </span>
+          <span class="seg-opt">
+            <input type="radio" name="langMode" id="lang-vi" value="vi">
+            <label for="lang-vi">Tiếng Việt</label>
+          </span>
+          <span class="seg-opt">
+            <input type="radio" name="langMode" id="lang-en" value="en">
+            <label for="lang-en">English</label>
+          </span>
+        </fieldset>
+
+        <fieldset class="seg">
+          <legend>Giao diện / Theme</legend>
+          <span class="seg-opt">
+            <input type="radio" name="themeMode" id="theme-sys" value="light dark">
+            <label for="theme-sys">Auto</label>
+          </span>
+          <span class="seg-opt">
+            <input type="radio" name="themeMode" id="theme-light" value="light">
+            <label for="theme-light">Sáng</label>
+          </span>
+          <span class="seg-opt">
+            <input type="radio" name="themeMode" id="theme-dark" value="dark">
+            <label for="theme-dark">Tối</label>
+          </span>
+        </fieldset>
+      </div>
+    </header>
+
+    <section class="panel" aria-labelledby="ctx-heading">
+      <div class="panel-head">
+        <div>
+          <h2 id="ctx-heading">Điền nhanh ngữ cảnh dự án (tự động thế vào toàn bộ Prompt bên dưới)</h2>
+          <small>Để trống bất kỳ ô nào sẽ giữ nguyên thẻ [gợi ý] để bạn tự sửa sau khi dán. Tự động lưu cục bộ.</small>
+        </div>
+        <button type="button" id="reset-ctx">Xóa ngữ cảnh / Reset</button>
+      </div>
+
+      <form id="ctx-form" autocomplete="off">
+        <div class="context-grid">
+          <div class="field">
+            <label for="ctx-engine">Engine</label>
+            <select id="ctx-engine" name="engine">
+              <option value="">[Godot 4 / Unity / Unreal 5 / Web]</option>
+              <option value="Godot 4">Godot 4</option>
+              <option value="Unity">Unity</option>
+              <option value="Unreal Engine 5">Unreal Engine 5</option>
+              <option value="Web (Three.js / Phaser / Ebitengine)">Web (Three.js / Phaser / Ebitengine)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ctx-project">Tên dự án / Phong cách</label>
+            <input type="text" id="ctx-project" name="project" placeholder="VD: Xóm Nhỏ 1995 — làng quê VN stylized">
+          </div>
+          <div class="field">
+            <label for="ctx-target">Hệ thống / Tính năng / Vật thể 3D</label>
+            <input type="text" id="ctx-target" name="target" placeholder="VD: Nhà ngói 3 gian / Hệ thống Câu Cá">
+          </div>
+          <div class="field">
+            <label for="ctx-detail">Mô tả lỗi hoặc yêu cầu chi tiết</label>
+            <input type="text" id="ctx-detail" name="detail" placeholder="VD: xuyên tường ở cửa / thêm hiệu ứng gió">
+          </div>
+          <div class="field">
+            <label for="ctx-file">Đường dẫn file (nếu có)</label>
+            <input type="text" id="ctx-file" name="file" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="VD: imports_raw/nha_3_gian.glb">
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <search class="filter-bar">
+      <div class="search-row">
+        <div class="search-wrap">
+          <label for="search-input">Tìm nhanh mẫu Prompt theo từ khóa (VD: sửa lỗi, nhà 3D, nhân vật, VFX, FPS, QA...)</label>
+          <input type="search" id="search-input" name="q" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Gõ từ khóa tiếng Việt hoặc tiếng Anh...">
+        </div>
+      </div>
+      <div class="cat-bar" id="cat-bar" role="group" aria-label="Lọc theo nhóm tác vụ"></div>
+    </search>
+
+    <div class="meta-count" id="meta-count" aria-live="polite"></div>
+    <main class="cards" id="cards"></main>
+
+    <footer>
+      Antigravity Game Studio Drop-In Kit v1.1 · Xem bản Markdown đầy đủ tại <code>PROMPT_PLAYBOOK.md</code>
+    </footer>
+  </div>
+
+  <div class="status-toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const CATEGORIES = [
+      { id: "all", label: "Tất cả / All" },
+      { id: "adopt", label: "Nhận dự án cũ" },
+      { id: "build", label: "Làm mới / Thêm tính năng" },
+      { id: "fix", label: "Sửa lỗi / Debug" },
+      { id: "art3d", label: "3D Art & Blender" },
+      { id: "polish", label: "Polish / VFX / Audio" },
+      { id: "perf", label: "Tối ưu FPS" },
+      { id: "qa", label: "Test / QA / Ship" },
+      { id: "multi", label: "Multi-Agent" }
+    ];
+
+    const PROMPTS = [
+      {
+        id: "adopt-full",
+        cat: "adopt",
+        skills: ["studio-adopt-project"],
+        titleVi: "Khám tổng thể dự án game có sẵn (chưa sửa code)",
+        titleEn: "Adopt & Map Existing Game Project (Read-Only)",
+        when: "Dùng lần đầu khi thả kit vào dự án đang làm dở để hiểu kiến trúc và phát hiện lỗi ẩn.",
+        vi: `Dùng skill studio-adopt-project để đọc toàn bộ dự án {project} (chỉ đọc, chưa sửa code).
+1. Nhận diện chính xác engine ({engine}), phiên bản, cấu trúc scene/script, dữ liệu cấu hình và lệnh build/test.
+2. Liệt kê các hệ thống đã chạy được, các phần làm dở, lỗi ẩn hoặc rủi ro kỹ thuật (xếp mức S1-S4 kèm đường dẫn file).
+3. Đề xuất kế hoạch ưu tiên để ổn định và hoàn thiện game, rồi hỏi tôi trước khi lưu bản đồ vào STUDIO_MAP.md.`,
+        en: `Use the studio-adopt-project skill to analyze {project} (read-only, do not edit code yet).
+1. Fingerprint the exact engine ({engine}), pinned version, scene/script architecture, data configs, and build/test commands.
+2. List working systems, unfinished parts, hidden bugs, and tech debt hotspots (ranked S1-S4 with exact file paths).
+3. Propose a prioritized stabilization & completion plan, then ask before saving STUDIO_MAP.md.`
+      },
+      {
+        id: "adopt-system",
+        cat: "adopt",
+        skills: ["studio-adopt-project"],
+        titleVi: "Đọc hiểu sâu 1 phân hệ trước khi sửa/mở rộng",
+        titleEn: "Deep-Dive One Subsystem Before Editing",
+        when: "Dùng trước khi đụng vào file lớn hoặc tính năng phức tạp để tránh sửa nhầm gây vỡ hệ thống khác.",
+        vi: `Đọc toàn bộ mã nguồn và dữ liệu liên quan đến hệ thống {target} (file tham khảo: {file}).
+Tóm tắt rõ:
+- Luồng hoạt động: input -> xử lý logic/state -> cập nhật UI -> lưu save.
+- Danh sách các file liên quan và điểm phụ thuộc với hệ thống khác.
+- Các điểm dễ phát sinh lỗi hoặc rủi ro. Chưa sửa file nào cho đến khi tôi duyệt hướng làm.`,
+        en: `Inspect all source files and configs for the {target} system (reference file: {file}).
+Summarize clearly:
+- End-to-end flow: input -> logic/state -> UI updates -> save persistence.
+- All involved files and cross-system dependencies.
+- Fragile areas and risks. Do not edit any files until I approve the plan.`
+      },
+      {
+        id: "design-new",
+        cat: "build",
+        skills: ["studio-game-design"],
+        titleVi: "Thiết kế game mới & chốt GDD theo từng quyết định",
+        titleEn: "Co-Design New Game & Lock GDD.md",
+        when: "Dùng khi khởi tạo dự án mới từ ý tưởng thô.",
+        vi: `Dùng skill studio-game-design để cùng tôi thiết kế game mới:
+- Tên & ý tưởng chính: {project}
+- Engine & nền tảng: {engine}
+- Điểm nhấn chính: {detail}
+
+Hãy phỏng vấn từng nhóm quyết định ngắn (mỗi lượt kèm đề xuất tối ưu để tôi chọn nhanh), khóa phạm vi Vertical Slice gọn nhất rồi tổng hợp thành GDD.md trước khi viết code.`,
+        en: `Use studio-game-design to co-design a new game with me:
+- Title & hook: {project}
+- Engine & target platform: {engine}
+- Core twist: {detail}
+
+Walk me through decisions one focused group at a time with concrete recommendations, lock a tight Vertical Slice scope, and compile GDD.md before writing code.`
+      },
+      {
+        id: "prototype-slice",
+        cat: "build",
+        skills: ["game-studio-router", "prototype-fast"],
+        titleVi: "Dựng nhanh bản chơi thử Greybox (Playable Slice)",
+        titleEn: "Build Fast Greybox Playable Slice",
+        when: "Kiểm chứng cảm giác chơi của cơ chế lõi trước khi tốn công làm mỹ thuật.",
+        vi: `Dùng game-studio-router và prototype-fast để dựng bản chơi thử Greybox trên {engine} cho cơ chế {target}: {detail}.
+Yêu cầu:
+- Dùng hình khối đơn giản để kiểm chứng cảm giác chơi trước.
+- Tất cả thông số cân bằng (tốc độ, lực, sát thương, cooldown) đưa ra file config/resource data-driven.
+- Có đủ vòng lặp Chơi -> Thắng/Thua -> Chơi lại sạch state.`,
+        en: `Use game-studio-router and prototype-fast to build a greybox playable slice in {engine} for {target}: {detail}.
+Requirements:
+- Use simple placeholder shapes to validate game feel first.
+- Keep all tuning values (speed, damage, timings, cooldowns) in external data-driven configs.
+- Include a complete Play -> Win/Lose -> Clean Retry loop.`
+      },
+      {
+        id: "add-feature",
+        cat: "build",
+        skills: ["game-studio-router"],
+        titleVi: "Thêm 1 tính năng mới hoàn chỉnh (không phá code cũ)",
+        titleEn: "Add a Complete New Feature Safely",
+        when: "Thêm cơ chế, minigame, cửa hàng, nhiệm vụ hoặc UI mới vào dự án đang chạy.",
+        vi: `Dùng game-studio-router nạp đúng skill của {engine}, sau đó lập kế hoạch và triển khai tính năng mới: {target}.
+Chi tiết yêu cầu: {detail}
+File / khu vực liên quan: {file}
+
+Ràng buộc:
+- Tách logic khỏi UI bằng signal/event, đưa thông số cân bằng ra data config.
+- Đảm bảo tương thích ngược với dữ liệu Save cũ (nếu có lưu tiến trình).
+Bước 1: Trình kế hoạch ngắn và danh sách file sẽ sửa/tạo để tôi duyệt trước.
+Bước 2: Sau khi duyệt, triển khai và chạy lại toàn bộ test kiểm tra không gây lỗi cho tính năng cũ.`,
+        en: `Use game-studio-router to load the matching {engine} skills, then plan and implement a new feature: {target}.
+Details: {detail}
+Related files/areas: {file}
+
+Constraints:
+- Decouple gameplay logic from UI via signals/events and keep tuning knobs data-driven.
+- Preserve backward compatibility with existing save files (if persisted).
+Step 1: Present a concise plan and exact files to create/edit for my approval.
+Step 2: After approval, implement and run verification tests to confirm zero regressions.`
+      },
+      {
+        id: "tweak-mechanic",
+        cat: "build",
+        skills: ["game-studio-router"],
+        titleVi: "Tinh chỉnh / đổi hành vi 1 cơ chế đã có",
+        titleEn: "Adjust an Existing Gameplay Mechanic",
+        when: "Chỉnh tốc độ, cảm giác, luật chơi hoặc cân bằng của 1 hệ thống đang chạy.",
+        vi: `Tôi muốn điều chỉnh cơ chế {target} trong dự án {project} ({engine}):
+- Thay đổi mong muốn: {detail}
+- File liên quan: {file}
+
+Hãy kiểm tra mọi chỗ gọi liên quan và các test đang có, đề xuất thay đổi gọn nhất rồi thực hiện và chạy kiểm chứng lại toàn bộ test.`,
+        en: `I want to adjust the {target} mechanic in {project} ({engine}):
+- Desired change: {detail}
+- Relevant files: {file}
+
+Inspect all callers and existing tests, propose the cleanest minimal change, implement it, and re-run all verification checks.`
+      },
+      {
+        id: "fix-bug",
+        cat: "fix",
+        skills: ["studio-bug-hunt-fix"],
+        titleVi: "Điều tra & sửa 1 lỗi cụ thể (Minimal Diff)",
+        titleEn: "Root-Cause Debug & Minimal Safe Fix",
+        when: "Crash, sai logic, null reference, softlock, hoặc hành vi sai khi chơi.",
+        vi: `Dùng skill studio-bug-hunt-fix để điều tra và sửa lỗi tại {target} (file: {file}):
+- Hiện tượng & log lỗi: {detail}
+
+Yêu cầu nghiêm ngặt:
+1. Chỉ rõ nguyên nhân gốc (file + dòng + cơ chế gây lỗi) trước khi sửa.
+2. Chỉ sửa phần tối thiểu nhất (minimal diff), KHÔNG refactor lan sang chỗ khác, KHÔNG dùng try/catch nuốt lỗi.
+3. Chạy lại toàn bộ test/build kiểm tra regression và báo rõ phần đã xác minh tự động vs phần tôi cần test tay.`,
+        en: `Use studio-bug-hunt-fix to diagnose and fix the bug in {target} (file: {file}):
+- Symptom & error log: {detail}
+
+Strict rules:
+1. Pinpoint the exact root cause (file + line + mechanism) before editing.
+2. Apply only the minimal safe diff—no unrelated refactors and no silent error-swallowing fallbacks.
+3. Re-run tests/build checks for regressions and separate verified results from manual playtest items.`
+      },
+      {
+        id: "fix-physics",
+        cat: "fix",
+        skills: ["studio-bug-hunt-fix", "physics-tuning"],
+        titleVi: "Sửa lỗi Vật lý, Va chạm & Di chuyển",
+        titleEn: "Fix Physics, Collision & Movement Glitches",
+        when: "Xuyên tường, kẹt cửa, giật khung hình khi di chuyển, bắn vật thể bay xuyên biên.",
+        vi: `Dùng studio-bug-hunt-fix kết hợp physics-tuning và skill vật lý của {engine} để sửa lỗi va chạm/chuyển động tại {target}:
+- Vấn đề gặp phải: {detail}
+- File liên quan: {file}
+
+Kiểm tra kỹ fixed timestep vs render loop, collision layers/masks, tunneling tốc độ cao và hình khối collider. Nêu nguyên nhân gốc, sửa tối thiểu và kiểm chứng.`,
+        en: `Use studio-bug-hunt-fix with physics-tuning and {engine}'s physics skill to fix collision/movement in {target}:
+- Problem: {detail}
+- Files: {file}
+
+Audit fixed vs render timestep, collision layers/masks, high-speed tunneling, and collider shapes. Explain root cause, apply minimal fix, and verify.`
+      },
+      {
+        id: "fix-ui",
+        cat: "fix",
+        skills: ["studio-bug-hunt-fix", "game-ui-ux"],
+        titleVi: "Sửa lỗi UI / HUD / Màn hình & Nút bấm",
+        titleEn: "Fix UI / HUD Layout, Scaling & Input Blocking",
+        when: "HUD lệch màn hình, bấm chuột xuyên xuống game, tràn chữ, kẹt focus phím/gamepad.",
+        vi: `Dùng studio-bug-hunt-fix và game-ui-ux để sửa lỗi giao diện tại {target} (file: {file}):
+- Mô tả lỗi: {detail}
+
+Kiểm tra anchor, safe-area margin, cơ chế chặn input chuột xuống gameplay và điều hướng phím/ESC/gamepad. Sửa gọn không ảnh hưởng màn hình khác.`,
+        en: `Use studio-bug-hunt-fix and game-ui-ux to fix UI/HUD defects in {target} (file: {file}):
+- Defect: {detail}
+
+Audit anchors, safe-area margins, click/raycast consumption, and keyboard/ESC/gamepad navigation. Apply a targeted fix without breaking sibling screens.`
+      },
+      {
+        id: "fix-save-coop",
+        cat: "fix",
+        skills: ["studio-bug-hunt-fix", "save-systems"],
+        titleVi: "Sửa lỗi Save/Load hoặc Đồng bộ Multiplayer",
+        titleEn: "Fix Save/Load Corruption or Co-op Desync",
+        when: "Mất save, lỗi đọc dữ liệu cũ, hoặc người chơi khác không thấy đồng bộ trạng thái.",
+        vi: `Dùng studio-bug-hunt-fix và save-systems (kèm skill multiplayer của {engine} nếu cần) để xử lý lỗi tại {target}:
+- Mô tả lỗi: {detail}
+- File liên quan: {file}
+
+Đảm bảo tương thích ngược với dữ liệu save cũ, chống hỏng file (ghi an toàn + kiểm tra dữ liệu đầu vào) và chạy test kiểm chứng vòng lặp lưu-tải / đồng bộ.`,
+        en: `Use studio-bug-hunt-fix and save-systems (plus {engine} multiplayer skill if needed) to fix {target}:
+- Issue: {detail}
+- Files: {file}
+
+Preserve backward compatibility with older saves, guard against invalid/corrupt payloads (atomic save), and verify with automated round-trip or sync tests.`
+      },
+      {
+        id: "safe-refactor",
+        cat: "fix",
+        skills: ["studio-bug-hunt-fix"],
+        titleVi: "Tách nhỏ file quá dài an toàn (Không đổi hành vi)",
+        titleEn: "Safe Refactor: Split Oversized Script Cleanly",
+        when: "File script dài >1.000 dòng khó sửa, cần tách module mà không làm gãy tính năng cũ.",
+        vi: `File {file} trong {project} hiện quá dài và khó bảo trì.
+Hãy lập kế hoạch tách gọn theo từng trách nhiệm rõ ràng mà KHÔNG đổi hành vi game, tên signal hay API công khai:
+1. Trình sơ đồ tách file và các rủi ro để tôi duyệt trước.
+2. Triển khai từng bước nhỏ, chạy lại toàn bộ bộ test sau mỗi bước để đảm bảo 100% pass.`,
+        en: `The file {file} in {project} has become too large to maintain cleanly.
+Plan a modular split by clear responsibility WITHOUT changing runtime behavior, signal names, or public APIs:
+1. Present the split architecture and risks for my approval first.
+2. Execute incrementally and re-run the full test suite after each step.`
+      },
+      {
+        id: "art3d-house",
+        cat: "art3d",
+        skills: ["studio-3d-art-pipeline", "blender-mcp-game-assets"],
+        titleVi: "Tạo / Thay mới Ngôi Nhà hoặc Công Trình 3D (Duyệt nhiều mẫu trước)",
+        titleEn: "Create / Replace 3D House or Building (Multi-Option Approval)",
+        when: "Tìm nguồn 3D free cho nhà cửa/kiến trúc, so sánh nhiều mẫu duyệt trước khi tối ưu & gắn va chạm.",
+        vi: `Dùng skill studio-3d-art-pipeline để tạo/thay mới công trình 3D: {target} cho dự án {project} ({engine}).
+- Yêu cầu phong cách & kích thước: {detail}
+
+QUY TRÌNH BẮT BUỘC:
+1. Tìm trước trên các kho FREE (Poly Pizza, Sketchfab, Poly Haven, Quaternius/Kenney) và báo cáo 3-6 mẫu kèm ảnh preview, license, số poly để tôi so sánh chọn.
+2. DỪNG CHỜ TÔI DUYỆT (mẫu chọn hoặc bản sửa 4 góc trong Blender) trước khi tối ưu, gắn va chạm tường mở cửa (-colonly / COL_), điểm neo SOCKET_ và đưa vào game.
+3. Nếu không có mẫu free nào ưng ý, xuất Gói Bàn Giao Công Cụ Ngoài (prompt/ảnh concept 2D + công cụ free TRELLIS.2 / Hunyuan3D + đường dẫn trả file) để tôi tự sinh rồi gửi lại cho bạn hoàn thiện.`,
+        en: `Use studio-3d-art-pipeline to source/create a 3D building: {target} for {project} ({engine}).
+- Style, scale & interior specs: {detail}
+
+MANDATORY GATES:
+1. Search FREE libraries first (Poly Pizza, Sketchfab, Poly Haven, Quaternius/Kenney) and present 3-6 candidates with previews, licenses, and poly counts for comparison.
+2. STOP for my visual approval (4-angle render in Blender) BEFORE optimizing, adding walkable doorway colliders (-colonly / COL_), SOCKET_ empties, and importing into the game.
+3. If no free candidate fits, output the External 3D Tool Handoff pack (2D concept prompt + TRELLIS.2/Hunyuan3D guide + return path) so I can generate externally and hand it back.`
+      },
+      {
+        id: "art3d-character",
+        cat: "art3d",
+        skills: ["studio-3d-art-pipeline", "blender-mcp-game-assets"],
+        titleVi: "Tạo / Thay mới Nhân Vật 3D có Xương & Hoạt Ảnh đúng Game",
+        titleEn: "Create / Replace Rigged & Animated 3D Character",
+        when: "Cần nhân vật chính/NPC đẹp, rig chuẩn Humanoid và chạy khớp hoạt ảnh trong game.",
+        vi: `Dùng skill studio-3d-art-pipeline để tạo/nâng cấp nhân vật 3D: {target} cho {project} ({engine}).
+- Phong cách, chiều cao & danh sách hoạt ảnh cần có: {detail}
+
+QUY TRÌNH BẮT BUỘC:
+1. Tìm trước 3-6 mẫu nhân vật free (ưu tiên có rig/animation) để tôi so sánh.
+2. Nếu không ưng, xuất Gói Bàn Giao ngoài gồm prompt concept T-Pose/A-Pose + hướng dẫn sinh 3D (TRELLIS.2 / Hunyuan3D) + Auto-Rig free (AccuRIG / Mixamo / UniRig).
+3. Chỉ sau khi tôi duyệt hình 4 góc và dải khung hình animation (look frames) không rách lưới mới tối ưu, retarget bộ hoạt ảnh chuẩn game và đưa vào dự án.`,
+        en: `Use studio-3d-art-pipeline to create/upgrade a 3D character: {target} for {project} ({engine}).
+- Style, height & required in-game animations: {detail}
+
+MANDATORY GATES:
+1. Search 3-6 free rigged/animated candidates first for comparison.
+2. If none fit, give me the External Handoff pack (clean T-Pose/A-Pose 2D prompt + TRELLIS.2/Hunyuan3D + AccuRIG/Mixamo/UniRig steps).
+3. Wait for my approval on 4-angle renders and animation frame strips before optimizing, retargeting to our AnimationLibrary, and importing into the game.`
+      },
+      {
+        id: "art3d-nature",
+        cat: "art3d",
+        skills: ["studio-3d-art-pipeline", "blender-mcp-game-assets"],
+        titleVi: "Tạo Cây Cối / Thiên Nhiên có Gió Lay & Va Chạm Thân",
+        titleEn: "Create 3D Trees & Foliage with Wind Sway + Trunk Collider",
+        when: "Cây cối, bụi tre, hoa cỏ cần nhẹ FPS, tán lá đung đưa theo gió và chỉ va chạm phần gốc.",
+        vi: `Dùng skill studio-3d-art-pipeline để tìm/tạo mô hình thiên nhiên 3D: {target} cho {project} ({engine}).
+- Phong cách, chiều cao & yêu cầu: {detail}
+
+Yêu cầu:
+1. Tìm 3-6 mẫu free báo cáo kèm ảnh để tôi duyệt (hoặc xuất gói sinh ngoài nếu chưa ưng) TRƯỚC KHI tối ưu.
+2. Sau khi duyệt: giữ poly nhẹ + tạo LOD1, gắn va chạm chỉ ở thân gốc (-convcolonly / COL_), và tô Vertex Color (gốc = 0, ngọn lá = 1) để đung đưa mượt với shader gió trong game.`,
+        en: `Use studio-3d-art-pipeline to source/create 3D foliage: {target} for {project} ({engine}).
+- Style, height & notes: {detail}
+
+Requirements:
+1. Present 3-6 free candidates with previews (or external generation handoff) for my approval BEFORE optimizing.
+2. After approval: keep poly budget tight + LOD1, add trunk-only collision (-convcolonly / COL_), and paint Vertex Colors (0 base -> 1 leaf tips) for wind sway shaders.`
+      },
+      {
+        id: "art3d-external-intake",
+        cat: "art3d",
+        skills: ["studio-3d-art-pipeline", "blender-mcp-game-assets"],
+        titleVi: "Bàn giao file 3D tự sinh bên ngoài cho AI tối ưu & đưa vào game",
+        titleEn: "Hand Back Externally Generated 3D Model for Finishing",
+        when: "Dùng sau khi bạn đã tự tạo file .glb/.fbx bằng TRELLIS.2, Hunyuan3D, Meshy, Tripo hoặc AccuRIG.",
+        vi: `Dùng skill studio-3d-art-pipeline (từ Phase 3: Intake & Finishing) cho mẫu 3D tôi vừa sinh bên ngoài tại:
+{file}
+
+Mục đích trong {project} ({engine}): {target} — {detail}
+1. Đưa vào Blender kiểm tra tổng thể (số poly, UV, texture, normal, xương nếu có), chụp 4 góc và trình kế hoạch tối ưu để tôi duyệt trước.
+2. Sau khi tôi duyệt: tối ưu poly + LOD, đồng bộ vật liệu với game, gắn va chạm vật lý, điểm neo SOCKET_, hiệu ứng/animation rồi xuất đưa vào game và xác minh 0 lỗi import/runtime.`,
+        en: `Use studio-3d-art-pipeline (starting at Phase 3: External Model Intake) for my externally generated 3D file at:
+{file}
+
+In-game role for {project} ({engine}): {target} — {detail}
+1. Inspect in Blender (tris, UVs, textures, normals, skeleton), render 4 angles, and present the finishing plan for my approval first.
+2. After approval: optimize/LOD, align materials with the game, add physics colliders, sockets, shaders/animations, export into the project, and verify zero errors.`
+      },
+      {
+        id: "art3d-fix",
+        cat: "art3d",
+        skills: ["studio-3d-art-pipeline", "blender-mcp-game-assets"],
+        titleVi: "Sửa 1 model 3D đang lỗi trong game (Scale, Normal, Texture, Rig)",
+        titleEn: "Fix a Broken 3D Model Already in the Game",
+        when: "Model bị ngược hướng, lơ lửng, null material, rách lưới, thiếu va chạm hoặc nặng FPS.",
+        vi: `Dùng studio-3d-art-pipeline và blender-mcp-game-assets để sửa model 3D tại {file} ({target}):
+- Lỗi đang gặp trong {engine}: {detail}
+Chụp hiện trạng, sửa sạch trong Blender (không ghi đè file gốc raw), xuất lại và xác minh 0 lỗi trong game.`,
+        en: `Use studio-3d-art-pipeline and blender-mcp-game-assets to fix the 3D asset at {file} ({target}):
+- Defect in {engine}: {detail}
+Inspect current state, fix cleanly in Blender (preserve raw backup), re-export, and verify cleanly in-engine.`
+      },
+      {
+        id: "polish-juice",
+        cat: "polish",
+        skills: ["studio-polish-juice", "game-feel"],
+        titleVi: "Đánh bóng Game Feel, Phản hồi & Sức sống cho Game",
+        titleEn: "Game Feel, Juice & Visual/Audio Polish Pass",
+        when: "Game chạy rồi nhưng cảm giác còn khô, thiếu lực, thiếu phản hồi hình ảnh/âm thanh.",
+        vi: `Dùng studio-polish-juice và game-feel để đánh bóng {target} trong {project} ({engine}):
+- Điểm muốn cải thiện thêm: {detail}
+
+Rà soát và đề xuất danh sách nâng cấp ưu tiên (hit-stop, camera shake có tùy chọn tắt, particle theo mức sự kiện, hạt môi trường, chuyển cảnh & safe-area HUD, độ phủ âm thanh) để tôi chọn làm trước, rồi triển khai data-driven và kiểm tra regression.`,
+        en: `Use studio-polish-juice and game-feel to polish {target} in {project} ({engine}):
+- Focus notes: {detail}
+
+Audit and propose prioritized upgrades (hit-stop, accessible camera shake, tiered impact particles, ambient life, transitions/safe-area HUD, SFX coverage) for me to select first, then implement data-driven changes and verify zero regressions.`
+      },
+      {
+        id: "vfx-shader",
+        cat: "polish",
+        skills: ["maneki-vfx", "shader-programming"],
+        titleVi: "Tạo hiệu ứng VFX & Shader (Godot Maneki VFX / Shader)",
+        titleEn: "Author Polished Game VFX or Custom Shader",
+        when: "Cần hiệu ứng tóe nước, tia lửa, chém, vòng sáng, lá rơi, sương mù hoặc shader nước/gió.",
+        vi: `Dùng skill maneki-vfx (nếu Godot 4) hoặc shader-programming để thiết kế hiệu ứng cho {target} trong {project} ({engine}):
+- Mô tả hiệu ứng & phong cách: {detail}
+- Điểm kích hoạt / file: {file}
+
+Validate và kiểm tra trực quan kết quả trước khi chốt, rồi gắn vào game kèm shader warm-up tránh khựng khung hình đầu.`,
+        en: `Use maneki-vfx (for Godot 4) or shader-programming to build an effect for {target} in {project} ({engine}):
+- Effect description & style: {detail}
+- Trigger / file: {file}
+
+Validate and visually inspect the rendered sheet/frame before wiring into gameplay (including shader warm-up to avoid first-use hitches).`
+      },
+      {
+        id: "audio-upgrade",
+        cat: "polish",
+        skills: ["audio-design", "godot-audio"],
+        titleVi: "Nâng cấp Âm thanh, Pool SFX & Nhạc nền BGM",
+        titleEn: "Upgrade Audio Architecture, SFX Pool & BGM",
+        when: "Âm thanh bị ngắt nhau, đơn điệu, thiếu bus âm lượng hoặc cần thêm nhạc nền BGM.",
+        vi: `Dùng audio-design và skill âm thanh của {engine} để nâng cấp hệ thống âm thanh tại {file} ({target}):
+- Yêu cầu: {detail} (ví dụ: pool nhiều AudioStreamPlayer tránh cắt tiếng, tách bus Master/Music/SFX/Ambience, pitch variation nhẹ chống nhàm, hỗ trợ BGM êm dịu).
+Lập kế hoạch ngắn để tôi duyệt trước khi sửa AudioManager và thanh âm lượng trên UI.`,
+        en: `Use audio-design and {engine}'s audio skill to upgrade audio at {file} ({target}):
+- Goals: {detail} (e.g., multi-voice SFX pooling, Master/Music/SFX/Ambience buses with sliders, subtle pitch variation, smooth BGM looping).
+Present a short plan for approval before editing AudioManager and settings UI.`
+      },
+      {
+        id: "perf-audit",
+        cat: "perf",
+        skills: ["performance-optimization"],
+        titleVi: "Quét điểm nghẽn FPS, Draw Call & Bộ nhớ (Không bịa số liệu)",
+        titleEn: "Performance Audit: CPU Hot Loops, Draw Calls & RAM",
+        when: "Game tụt FPS, giật khựng, chậm dần theo thời gian hoặc nặng khi chạy Web/Mobile.",
+        vi: `Dùng performance-optimization để phân tích điểm nghẽn hiệu năng cho {target} trong {project} ({engine}):
+- Khu vực/nền tảng đáng lo: {detail} (file: {file})
+
+1. Quét CPU hot-loop (Update / _process / _physics_process / Tick), cấp phát bộ nhớ mỗi frame, tìm node lặp lại, draw call, overdraw và dung lượng texture.
+2. KHÔNG bịa số liệu FPS/ms — mục nào chưa có profiler thực tế ghi rõ NOT ASSESSED.
+3. Xếp hạng top 5 tối ưu dễ làm nhất với hiệu quả cao nhất để tôi duyệt triển khai từng bước.`,
+        en: `Use performance-optimization to audit bottlenecks for {target} in {project} ({engine}):
+- Target area/platform: {detail} (file: {file})
+
+1. Scan hot loops (Update/_process/_physics_process/Tick), per-frame allocations, repeated lookups, draw calls, overdraw, and texture/audio footprint.
+2. NEVER fabricate FPS or ms metrics—mark unmeasured budgets explicitly as NOT ASSESSED.
+3. Rank the top 5 highest-impact, lowest-risk optimizations for my approval before implementing.`
+      },
+      {
+        id: "qa-release",
+        cat: "qa",
+        skills: ["studio-qa-release"],
+        titleVi: "Kiểm thử QA tổng thể & Chuẩn bị Xuất bản (Windows / Web / Mobile / Store)",
+        titleEn: "Full Pre-Release QA & Packaging Readiness",
+        when: "Trước khi xuất bản demo, bản thử nghiệm, itch.io, Steam hoặc Android.",
+        vi: `Dùng studio-qa-release (kết hợp skill đóng gói của {engine} / itch-publish / steam-publish) để đánh giá độ sẵn sàng phát hành {project}:
+- Phiên bản & nền tảng đích: {detail}
+
+1. Chạy kiểm tra build sạch + toàn bộ bộ test tự động.
+2. Rà soát đầy đủ checklist QA (vòng lặp chơi/thắng/thua/chơi lại, Pause, Alt-Tab, đổi độ phân giải, Save/Load, dung lượng build, tắt log/cheat debug).
+3. Kết luận trung thực (READY TO SHIP / NEEDS FIXES / PARTIALLY VERIFIED) và nêu rõ đúng các mục tôi cần tự chơi thử trên bản build xuất ra.`,
+        en: `Use studio-qa-release (paired with {engine} export / itch-publish / steam-publish skills) to assess release readiness for {project}:
+- Version & target platforms: {detail}
+
+1. Run clean build checks and the full automated test suite.
+2. Audit the QA checklist (complete game loop, pause/resume, Alt-Tab focus, aspect ratios, save/load, build size, debug flags disabled).
+3. Deliver an honest verdict (READY TO SHIP / NEEDS FIXES / PARTIALLY VERIFIED) and list exact checks I need to manually verify on the exported build.`
+      },
+      {
+        id: "multi-agent",
+        cat: "multi",
+        skills: ["game-studio-router", "studio-qa-release"],
+        titleVi: "Chia việc song song cho nhiều Subagent (Tác vụ lớn)",
+        titleEn: "Parallel Multi-Agent Delegation for Large Milestones",
+        when: "Cần làm tính năng lớn hoặc rà soát chéo toàn dự án nhanh mà không đụng file nhau.",
+        vi: `Tôi muốn hoàn thiện hạng mục lớn: {target} trong {project} ({engine}) — chi tiết: {detail}.
+Hãy chia việc rõ ràng và dùng các subagent song song theo ranh giới file không trùng lặp:
+- Agent 1 (Kiến trúc & Dữ liệu): đọc code cũ, chốt cấu trúc data-driven và điểm tích hợp.
+- Agent 2 (Triển khai Gameplay / UI): viết code tính năng theo chuẩn tách biệt logic-UI.
+- Agent 3 (QA & Test tự động): viết test headless và kiểm tra edge cases / regression.
+
+Tổng hợp kế hoạch chung ngắn gọn để tôi duyệt trước khi các agent ghi sửa file dự án.`,
+        en: `I want to deliver a larger milestone: {target} in {project} ({engine}) — details: {detail}.
+Split into clean, non-overlapping parallel subagent tracks:
+- Agent 1 (Architecture & Data): inspect existing constraints and design data-driven structures.
+- Agent 2 (Gameplay / UI Implementation): build the feature keeping logic decoupled from UI.
+- Agent 3 (QA & Automated Tests): write headless tests and audit edge cases & regressions.
+
+Present a concise unified plan for my approval before modifying project files.`
+      }
+    ];
+
+    const state = {
+      lang: "both",
+      cat: "all",
+      query: "",
+      ctx: { engine: "", project: "", target: "", detail: "", file: "" }
+    };
+
+    const CTX_KEY = "agsk-prompt-ctx-v1";
+    const LANG_KEY = "agsk-prompt-lang-v1";
+    const THEME_KEY = "agsk-color-scheme";
+
+    const cardsEl = document.getElementById("cards");
+    const catBarEl = document.getElementById("cat-bar");
+    const metaCountEl = document.getElementById("meta-count");
+    const searchInput = document.getElementById("search-input");
+    const toastEl = document.getElementById("toast");
+    const metaTheme = document.querySelector('meta[name="color-scheme"]');
+    let toastTimer = null;
+
+    function loadSavedState() {
+      try {
+        const rawCtx = localStorage.getItem(CTX_KEY);
+        if (rawCtx) Object.assign(state.ctx, JSON.parse(rawCtx));
+        const savedLang = localStorage.getItem(LANG_KEY);
+        if (savedLang && ["both", "vi", "en"].includes(savedLang)) state.lang = savedLang;
+      } catch (_) {}
+
+      for (const k of Object.keys(state.ctx)) {
+        const el = document.getElementById("ctx-" + k);
+        if (el) el.value = state.ctx[k] || "";
+      }
+      const langRadio = document.getElementById("lang-" + state.lang);
+      if (langRadio) langRadio.checked = true;
+
+      const curScheme = metaTheme.content || "light dark";
+      const tMap = { "light dark": "theme-sys", "light": "theme-light", "dark": "theme-dark" };
+      const tRadio = document.getElementById(tMap[curScheme] || "theme-sys");
+      if (tRadio) tRadio.checked = true;
+    }
+
+    function saveContext() {
+      try {
+        localStorage.setItem(CTX_KEY, JSON.stringify(state.ctx));
+      } catch (_) {}
+    }
+
+    function interpolate(tpl, isEn) {
+      const defaults = isEn
+        ? {
+            engine: "[Godot 4 / Unity / Unreal 5 / Web]",
+            project: "[PROJECT NAME / ART STYLE]",
+            target: "[SYSTEM / FEATURE / 3D ASSET]",
+            detail: "[BUG SYMPTOM OR DETAILED REQUIREMENTS]",
+            file: "[FILE PATH OR 'locate automatically']"
+          }
+        : {
+            engine: "[Godot 4 / Unity / Unreal 5 / Web]",
+            project: "[TÊN DỰ ÁN / PHONG CÁCH]",
+            target: "[HỆ THỐNG / TÍNH NĂNG / VẬT THỂ 3D]",
+            detail: "[MÔ TẢ LỖI HOẶC YÊU CẦU CHI TIẾT]",
+            file: "[ĐƯỜNG DẪN FILE HOẶC 'tự tìm']"
+          };
+      return tpl.replace(/\{(engine|project|target|detail|file)\}/g, (_, key) => {
+        const val = (state.ctx[key] || "").trim();
+        return val || defaults[key];
+      });
+    }
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2000);
+    }
+
+    async function copyText(text, btn, label) {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (_) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+      const orig = btn.textContent;
+      btn.textContent = "Đã Copy ✓";
+      btn.classList.add("copied");
+      showToast("Đã copy prompt (" + label + ") vào clipboard!");
+      setTimeout(() => {
+        btn.textContent = orig;
+        btn.classList.remove("copied");
+      }, 1500);
+    }
+
+    function renderCategories() {
+      catBarEl.textContent = "";
+      for (const c of CATEGORIES) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cat-btn";
+        btn.textContent = c.label;
+        btn.setAttribute("aria-pressed", String(state.cat === c.id));
+        btn.addEventListener("click", () => {
+          state.cat = c.id;
+          renderCategories();
+          renderCards();
+        });
+        catBarEl.appendChild(btn);
+      }
+    }
+
+    function makePromptBlock(langLabel, text, btnText) {
+      const wrap = document.createElement("div");
+      wrap.className = "prompt-block";
+
+      const head = document.createElement("div");
+      head.className = "prompt-block-head";
+
+      const tag = document.createElement("span");
+      tag.className = "lang-tag";
+      tag.textContent = langLabel;
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "copy-btn primary";
+      btn.textContent = btnText;
+      btn.addEventListener("click", () => copyText(text, btn, langLabel));
+
+      head.append(tag, btn);
+
+      const pre = document.createElement("pre");
+      pre.className = "prompt-text";
+      pre.textContent = text;
+
+      wrap.append(head, pre);
+      return wrap;
+    }
+
+    function renderCards() {
+      const q = state.query.trim().toLowerCase();
+      const filtered = PROMPTS.filter((p) => {
+        if (state.cat !== "all" && p.cat !== state.cat) return false;
+        if (!q) return true;
+        const hay = [p.titleVi, p.titleEn, p.when, p.vi, p.en, p.skills.join(" ")].join(" ").toLowerCase();
+        return hay.includes(q);
+      });
+
+      metaCountEl.textContent = `Hiển thị ${filtered.length} / ${PROMPTS.length} mẫu Prompt`;
+      cardsEl.textContent = "";
+
+      if (filtered.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = "Không tìm thấy mẫu Prompt khớp từ khóa. Thử xóa bộ lọc hoặc đổi từ khóa ngắn hơn.";
+        cardsEl.appendChild(empty);
+        return;
+      }
+
+      for (const p of filtered) {
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const top = document.createElement("div");
+        top.className = "card-top";
+
+        const badges = document.createElement("div");
+        badges.className = "badges";
+        const catObj = CATEGORIES.find((c) => c.id === p.cat);
+        if (catObj) {
+          const cb = document.createElement("span");
+          cb.className = "badge";
+          cb.textContent = catObj.label;
+          badges.appendChild(cb);
+        }
+        for (const s of p.skills) {
+          const sb = document.createElement("span");
+          sb.className = "badge skill";
+          sb.textContent = s;
+          badges.appendChild(sb);
+        }
+        top.appendChild(badges);
+
+        const h3 = document.createElement("h3");
+        h3.textContent = state.lang === "en" ? p.titleEn : (state.lang === "vi" ? p.titleVi : `${p.titleVi} — ${p.titleEn}`);
+
+        const when = document.createElement("p");
+        when.className = "when";
+        when.textContent = p.when;
+
+        card.append(top, h3, when);
+
+        if (state.lang === "both" || state.lang === "vi") {
+          card.appendChild(makePromptBlock("Tiếng Việt", interpolate(p.vi, false), "Copy VI"));
+        }
+        if (state.lang === "both" || state.lang === "en") {
+          card.appendChild(makePromptBlock("English", interpolate(p.en, true), "Copy EN"));
+        }
+
+        cardsEl.appendChild(card);
+      }
+    }
+
+    // Bind context inputs
+    for (const key of Object.keys(state.ctx)) {
+      const el = document.getElementById("ctx-" + key);
+      if (!el) continue;
+      const evt = el.tagName === "SELECT" ? "change" : "input";
+      el.addEventListener(evt, () => {
+        state.ctx[key] = el.value;
+        saveContext();
+        renderCards();
+      });
+    }
+
+    document.getElementById("reset-ctx").addEventListener("click", () => {
+      for (const key of Object.keys(state.ctx)) {
+        state.ctx[key] = "";
+        const el = document.getElementById("ctx-" + key);
+        if (el) el.value = "";
+      }
+      saveContext();
+      renderCards();
+      showToast("Đã đặt lại toàn bộ ô ngữ cảnh.");
+    });
+
+    searchInput.addEventListener("input", () => {
+      state.query = searchInput.value;
+      renderCards();
+    });
+
+    document.querySelectorAll('input[name="langMode"]').forEach((r) => {
+      r.addEventListener("change", () => {
+        state.lang = r.value;
+        try { localStorage.setItem(LANG_KEY, state.lang); } catch (_) {}
+        renderCards();
+      });
+    });
+
+    document.querySelectorAll('input[name="themeMode"]').forEach((r) => {
+      r.addEventListener("change", () => {
+        metaTheme.content = r.value;
+        try {
+          if (r.value === "light dark") localStorage.removeItem(THEME_KEY);
+          else localStorage.setItem(THEME_KEY, r.value);
+        } catch (_) {}
+      });
+    });
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === THEME_KEY) {
+        metaTheme.content = e.newValue ?? "light dark";
+      }
+    });
+
+    loadSavedState();
+    renderCategories();
+    renderCards();
+  </script>
+</body>
+</html>

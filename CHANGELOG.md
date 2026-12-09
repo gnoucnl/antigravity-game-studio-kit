@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.1 (2026-12-09)
+
+### Added
+- **`PROMPT_PLAYBOOK.md`:** Comprehensive bilingual (Vietnamese & English) prompt cheatsheet covering 11 game-dev phases (project adoption, GDD & greybox prototyping, adding features, root-cause bug fixing, physics/UI/save/co-op debugging, safe refactoring, gated 3D art search & external tool handoff, polish/VFX/audio, performance profiling, automated testing/QA/release, multi-agent delegation, and engine-specific shortcuts).
+- **`prompt-board.html`:** Standalone offline interactive bilingual Prompt Board (VI + EN / VI / EN toggle, live project context auto-fill with `localStorage` persistence, keyword search, 8 category filters, 1-click Copy buttons, and automatic Light/Dark/System theme support).
+- **Installer Update (`install-to-game.ps1`):** Automatically copies `PROMPT_PLAYBOOK.md` and `prompt-board.html` into `.agents/prompts/` inside every target game project.
+
 ## v1.0 (2026-12-09)
 
 First stable release of **Antigravity Game Studio Drop-In Kit**.

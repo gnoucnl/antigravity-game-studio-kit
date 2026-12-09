@@ -199,6 +199,16 @@ if (-not $DryRun) {
     $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
     [System.IO.File]::WriteAllText((Join-Path $TargetAgentsDir "skills.json"), $skillsJsonText + "`n", $utf8NoBom)
 
+    # 6. Copy bilingual prompt playbook & offline interactive prompt board into .agents/prompts/
+    $TargetPromptsDir = Join-Path $TargetAgentsDir "prompts"
+    New-Item -ItemType Directory -Force -Path $TargetPromptsDir | Out-Null
+    foreach ($pf in @("PROMPT_PLAYBOOK.md", "prompt-board.html")) {
+        $srcPf = Join-Path $ResolvedKit $pf
+        if (Test-Path $srcPf) {
+            Copy-Item $srcPf (Join-Path $TargetPromptsDir $pf) -Force
+        }
+    }
+
     $coreCount = @(Get-ChildItem $TargetSkillsDir -Directory).Count
     $totalSkills = $coreCount + $totalPackSkills
 
